@@ -10,8 +10,8 @@ answers by vector similarity in Qdrant.
 
 | | |
 |---|---|
-| Model | `bge-base-en-v1.5` |
-| Dimensions | **768** |
+| Model | `bge-m3` |
+| Dimensions | **1024** |
 | Provider | Tessellate, OpenAI-compatible API at `https://api.tessellate.example/v1/embeddings` |
 | Setting | `EMBEDDING_MODEL` (see [Configuration](/operations/configuration)) |
 
@@ -25,7 +25,7 @@ behind the alias has that size. (Until June 2026 it was hard-coded; see SRE-961.
 
 - Cluster: `qdrant-lumi.prod.lumenfold.internal:6333`, run by SRE.
 - Lumi reads and writes through the alias **`lumi_chunks`**, never a collection name.
-- The alias points at a versioned collection: today **`lumi_chunks_v1`** (`bge-base-en-v1.5`, 768 dimensions,
+- The alias points at a versioned collection: today **`lumi_chunks_v2`** (`bge-m3`, 1024 dimensions,
   cosine distance, created 2026-06-17).
 - One point per chunk. The payload holds `source`, `doc_id`, `title`, `url`, `heading`, `text` and `hash` (the document's content hash).
 
