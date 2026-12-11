@@ -15,6 +15,7 @@ locally, from `.env`.
 | `QDRANT_API_KEY` | none | Qdrant API key (secret) |
 | `COLLECTION_ALIAS` | `lumi_chunks` | The alias Lumi reads and writes through (prod: points at `lumi_chunks_v1`) |
 | `UPSERT_BATCH_SIZE` | `256` | Points per upsert request (~3 MB per request; Qdrant refuses requests over 32 MB) |
+| `UPSERT_MAX_BYTES` | `16777216` | Bytes per upsert request at most (16 MB): a batch is split by count and by size |
 | `SOURCES_DIR` | `/var/lib/lumi/sources` | Where the exported sources live, one folder per source |
 | `SLACK_BOT_TOKEN` | none | The bot's token (secret) |
 | `SLACK_SIGNING_SECRET` | none | Verifies requests from Slack (secret) |
